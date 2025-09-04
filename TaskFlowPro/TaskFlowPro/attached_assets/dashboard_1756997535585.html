@@ -1,0 +1,745 @@
+
+<<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro - Dashboard Premium</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+
+
+    <!-- Main App -->
+    <div id="app" class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-tasks"></i>
+                    <span>TaskFlow Pro</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="#dashboard" class="nav-link" data-section="dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#tasks" class="nav-link" data-section="tasks">
+                            <i class="fas fa-list-check"></i>
+                            <span>Tarefas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#analytics" class="nav-link" data-section="analytics">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Análises</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Configurações</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="username">Usuário Pro</span>
+                        <span class="user-status">Online</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar tarefas..." id="searchInput">
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="action-btn" id="notificationBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        
+                        <button class="action-btn theme-toggle" id="themeToggle" title="Alternar Tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        
+                        <div class="user-menu">
+                            <button class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card" data-tooltip="Total de tarefas criadas no sistema">
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalTasks">0</h3>
+                                <p>Total de Tarefas</p>
+                                <div class="stat-description">Todas as tarefas criadas</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card" data-tooltip="Número de tarefas finalizadas com sucesso">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="completedTasks">0</h3>
+                                <p>Concluídas</p>
+                                <div class="stat-description">Tarefas finalizadas</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card" id="totalTimeStat" data-tooltip="Tempo total gasto em todas as tarefas">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalTime">0h 0m</h3>
+                                <p>Tempo Total</p>
+                                <div class="stat-description">Tempo cronometrado</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card" data-tooltip="Sequência de dias produtivos consecutivos">
+                            <div class="stat-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="streak">0</h3>
+                                <p>Sequência</p>
+                                <div class="stat-description">Dias consecutivos</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <div class="quick-actions-header">
+                            <h2>Ações Rápidas</h2>
+                            <p class="quick-actions-subtitle">Acesse rapidamente as principais funcionalidades</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="quick-btn primary featured" id="newTaskBtn">
+                                <div class="btn-icon">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <div class="btn-content">
+                                    <span class="btn-title">Nova Tarefa</span>
+                                    <span class="btn-subtitle">Criar uma nova tarefa</span>
+                                </div>
+                                <div class="btn-shortcut">Ctrl+N</div>
+                            </button>
+                            <button class="quick-btn secondary" id="startTimerBtn">
+                                <div class="btn-icon">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="btn-content">
+                                    <span class="btn-title">Iniciar Timer</span>
+                                    <span class="btn-subtitle">Começar a cronometrar</span>
+                                </div>
+                            </button>
+                            <button class="quick-btn tertiary" id="exportBtn">
+                                <div class="btn-icon">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="btn-content">
+                                    <span class="btn-title">Exportar Dados</span>
+                                    <span class="btn-subtitle">Baixar dados em CSV</span>
+                                </div>
+                            </button>
+                            <button class="quick-btn tertiary" id="exportReportBtn" style="display: none;">
+                                <div class="btn-icon">
+                                    <i class="fas fa-file-csv"></i>
+                                </div>
+                                <div class="btn-content">
+                                    <span class="btn-title">Exportar Relatório</span>
+                                    <span class="btn-subtitle">Relatório completo (Admin)</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Active Timer -->
+                    <div class="timer-section" id="timer-section">
+                        <div class="timer-card">
+                            <div class="timer-header">
+                                <h3>Timer Ativo</h3>
+                            </div>
+                            
+                            <div class="timer-display">
+                                <div class="time" id="timerDisplay">00:00:00</div>
+                                <div class="task-name" id="activeTaskName">Nenhuma tarefa ativa</div>
+                                
+                                <!-- Status do Timer -->
+                                <div class="timer-status-indicator" style="
+                                    text-align: center;
+                                    margin: var(--spacing-lg) 0;
+                                    padding: var(--spacing-sm) var(--spacing-md);
+                                    background: var(--bg-glass);
+                                    border-radius: var(--radius-lg);
+                                    border: 1px solid var(--border-color);
+                                ">
+                                    <span id="timerStatus" style="
+                                        color: var(--text-secondary);
+                                        font-size: 0.9rem;
+                                        font-weight: 500;
+                                    ">⏹️ Timer Parado</span>
+                                </div>
+                                
+                                <!-- Controles do Timer -->
+                                <div class="timer-controls" style="
+                                    display: flex;
+                                    gap: var(--spacing-md);
+                                    justify-content: center;
+                                    margin-top: var(--spacing-lg);
+                                ">
+                                    <button id="playBtn" onclick="taskFlow.startTimer()" class="timer-btn" style="
+                                        background: var(--success-gradient);
+                                        border: none;
+                                        border-radius: 50%;
+                                        width: 60px;
+                                        height: 60px;
+                                        color: white;
+                                        font-size: 1.2rem;
+                                        cursor: pointer;
+                                        transition: all var(--transition-fast);
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        box-shadow: var(--shadow-md);
+                                    " title="Iniciar Timer">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    
+                                    <button id="pauseBtn" onclick="taskFlow.pauseTimer()" class="timer-btn" style="
+                                        background: var(--warning-gradient);
+                                        border: none;
+                                        border-radius: 50%;
+                                        width: 60px;
+                                        height: 60px;
+                                        color: white;
+                                        font-size: 1.2rem;
+                                        cursor: pointer;
+                                        transition: all var(--transition-fast);
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        box-shadow: var(--shadow-md);
+                                        opacity: 0.5;
+                                    " title="Pausar Timer" disabled>
+                                        <i class="fas fa-pause"></i>
+                                    </button>
+                                    
+                                    <button id="stopBtn" onclick="taskFlow.stopTimer()" class="timer-btn" style="
+                                        background: var(--danger-gradient);
+                                        border: none;
+                                        border-radius: 50%;
+                                        width: 60px;
+                                        height: 60px;
+                                        color: white;
+                                        font-size: 1.2rem;
+                                        cursor: pointer;
+                                        transition: all var(--transition-fast);
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        box-shadow: var(--shadow-md);
+                                        opacity: 0.5;
+                                    " title="Parar Timer" disabled>
+                                        <i class="fas fa-stop"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="timer-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="timerProgress"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Tasks -->
+                    <div class="recent-tasks">
+                        <div class="section-header">
+                            <h2>Tarefas Recentes</h2>
+                            <button class="view-all-btn">Ver Todas</button>
+                        </div>
+                        <div class="task-list" id="recentTasksList">
+                            <!-- Tasks will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tasks Section -->
+                <section id="tasks-section" class="content-section">
+                    <div class="tasks-header">
+                        <h2>Gerenciar Tarefas</h2>
+                        <button class="btn primary" id="addTaskBtn">
+                            <i class="fas fa-plus"></i>
+                            Adicionar Tarefa
+                        </button>
+                    </div>
+
+                    <!-- Task Filters -->
+                    <div class="task-filters">
+                        <div class="filter-group">
+                            <button class="filter-btn active" data-filter="all">Todas</button>
+                            <button class="filter-btn" data-filter="active">Ativas</button>
+                            <button class="filter-btn" data-filter="completed">Concluídas</button>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select class="filter-select" id="categoryFilter">
+                                <option value="all">Todas as Categorias</option>
+                                <option value="work">Trabalho</option>
+                                <option value="personal">Pessoal</option>
+                                <option value="study">Estudos</option>
+                                <option value="health">Saúde</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tasks Grid -->
+                    <div class="tasks-grid" id="tasksGrid">
+                        <!-- Tasks will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics-section" class="content-section">
+                    <h2>Análises e Relatórios</h2>
+                    
+                    <div class="analytics-grid">
+                        <div class="chart-card">
+                            <h3>Produtividade Semanal</h3>
+                            <div class="chart-container">
+                                <canvas id="weeklyChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3>Distribuição por Categoria</h3>
+                            <div class="chart-container">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="content-section">
+                    <h2>Configurações</h2>
+                    
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3>Aparência</h3>
+                            <div class="setting-item">
+                                <label>Tema</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="darkModeToggle">
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h3>Notificações</h3>
+                            <div class="setting-item">
+                                <label>Notificações Push</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="pushNotifications">
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Task Modal -->
+    <div class="modal enhanced-modal" id="taskModal">
+        <div class="modal-content enhanced">
+            <div class="modal-header enhanced">
+                <div class="modal-title-section">
+                    <h3 id="modalTitle">✨ Nova Tarefa</h3>
+                    <p class="modal-subtitle">Preencha os detalhes da sua nova tarefa</p>
+                </div>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body enhanced">
+                <form id="taskForm" class="enhanced-form">
+                    <div class="form-group enhanced">
+                        <label for="taskName" class="form-label enhanced">
+                            <i class="fas fa-tasks"></i>
+                            Nome da Tarefa *
+                        </label>
+                        <input type="text" id="taskName" class="form-input enhanced" placeholder="Ex: Desenvolver nova funcionalidade" required>
+                        <div class="form-hint">Digite um nome claro e descritivo para sua tarefa</div>
+                    </div>
+                    
+                    <div class="form-group enhanced">
+                        <label for="taskDescription" class="form-label enhanced">
+                            <i class="fas fa-align-left"></i>
+                            Descrição
+                        </label>
+                        <textarea id="taskDescription" class="form-input enhanced" rows="3" placeholder="Descreva os detalhes da tarefa..."></textarea>
+                        <div class="form-hint">Adicione detalhes importantes sobre a tarefa (opcional)</div>
+                    </div>
+                    
+                    <div class="form-row enhanced">
+                        <div class="form-group enhanced">
+                            <label for="taskQuantity" class="form-label enhanced">
+                                <i class="fas fa-hashtag"></i>
+                                Quantidade
+                            </label>
+                            <input type="number" id="taskQuantity" class="form-input enhanced" min="1" value="1">
+                        </div>
+                        
+                        <div class="form-group enhanced">
+                            <label for="taskCategory" class="form-label enhanced">
+                                <i class="fas fa-tag"></i>
+                                Categoria
+                            </label>
+                            <select id="taskCategory" class="form-select enhanced">
+                                <option value="work">🏢 Trabalho</option>
+                                <option value="personal">👤 Pessoal</option>
+                                <option value="study">📚 Estudos</option>
+                                <option value="health">💪 Saúde</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group enhanced">
+                        <label class="form-label enhanced">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Prioridade
+                        </label>
+                        <div class="priority-buttons enhanced">
+                            <button type="button" class="priority-btn low enhanced" data-priority="low">
+                                <span class="priority-icon">🟢</span>
+                                Baixa
+                            </button>
+                            <button type="button" class="priority-btn medium enhanced active" data-priority="medium">
+                                <span class="priority-icon">🟡</span>
+                                Média
+                            </button>
+                            <button type="button" class="priority-btn high enhanced" data-priority="high">
+                                <span class="priority-icon">🔴</span>
+                                Alta
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer enhanced">
+                <button class="btn secondary enhanced" id="cancelBtn">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+                <button class="btn primary enhanced" id="saveTaskBtn">
+                    <i class="fas fa-plus"></i>
+                    Criar Tarefa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+    <script>
+        // Verifica se o usuário está logado
+        const loggedInUser = localStorage.getItem("loggedInUser");
+        if (!loggedInUser) {
+            window.location.href = "login.html";
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+    <!-- Welcome Guide -->
+    <div id="welcomeGuide" class="welcome-guide" style="display: none;">
+        <div class="guide-content">
+            <div class="guide-header">
+                <h3>👋 Bem-vindo ao TaskFlow Pro!</h3>
+                <button class="guide-close" onclick="taskFlow.closeWelcomeGuide()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Crie sua primeira tarefa</h4>
+                        <p>Clique no botão "Nova Tarefa" para começar a organizar seu trabalho</p>
+                    </div>
+                </div>
+                
+                <div class="guide-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Use o timer</h4>
+                        <p>Cronometre o tempo gasto em cada tarefa com os controles Play/Pause/Stop</p>
+                    </div>
+                </div>
+                
+                <div class="guide-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Acompanhe seu progresso</h4>
+                        <p>Visualize suas estatísticas e mantenha sua sequência de produtividade</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="guide-actions">
+                <button class="btn secondary" onclick="taskFlow.closeWelcomeGuide()">Pular</button>
+                <button class="btn primary" onclick="taskFlow.startFirstTask()">Começar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div id="shortcutsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⌨️ Atalhos de Teclado</h3>
+                <button class="modal-close" onclick="taskFlow.closeShortcutsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-item">
+                        <kbd>Ctrl + N</kbd>
+                        <span>Nova Tarefa</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl + S</kbd>
+                        <span>Salvar Dados</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Espaço</kbd>
+                        <span>Play/Pause Timer</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Esc</kbd>
+                        <span>Fechar Modal</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl + T</kbd>
+                        <span>Alternar Tema</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl + E</kbd>
+                        <span>Exportar Dados</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Advanced Notifications System -->
+    <div id="notificationCenter" class="notification-center">
+        <div class="notification-header">
+            <h3>🔔 Central de Notificações</h3>
+            <button class="notification-close" onclick="taskFlow.closeNotificationCenter()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be populated by JavaScript -->
+        </div>
+        <div class="notification-footer">
+            <button class="btn-clear-all" onclick="taskFlow.clearAllNotifications()">
+                Limpar Todas
+            </button>
+        </div>
+    </div>
+
+    <!-- Pomodoro Timer Modal -->
+    <div id="pomodoroModal" class="modal pomodoro-modal" style="display: none;">
+        <div class="modal-content pomodoro-content">
+            <div class="modal-header pomodoro-header">
+                <h3>🍅 Modo Pomodoro</h3>
+                <button class="modal-close" onclick="taskFlow.closePomodoroModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body pomodoro-body">
+                <div class="pomodoro-timer">
+                    <div class="pomodoro-circle">
+                        <svg class="pomodoro-progress" width="200" height="200">
+                            <circle cx="100" cy="100" r="90" stroke="#333" stroke-width="10" fill="none"/>
+                            <circle id="pomodoroProgressCircle" cx="100" cy="100" r="90" stroke="#667eea" stroke-width="10" 
+                                    fill="none" stroke-linecap="round" stroke-dasharray="565.48" stroke-dashoffset="565.48"/>
+                        </svg>
+                        <div class="pomodoro-time" id="pomodoroTime">25:00</div>
+                    </div>
+                </div>
+                
+                <div class="pomodoro-status" id="pomodoroStatus">
+                    <span class="status-text">Pronto para começar</span>
+                    <span class="session-counter">Sessão 1 de 4</span>
+                </div>
+                
+                <div class="pomodoro-controls">
+                    <button id="pomodoroStartBtn" class="pomodoro-btn start" onclick="taskFlow.startPomodoro()">
+                        <i class="fas fa-play"></i>
+                        Iniciar
+                    </button>
+                    <button id="pomodoroPauseBtn" class="pomodoro-btn pause" onclick="taskFlow.pausePomodoro()" style="display: none;">
+                        <i class="fas fa-pause"></i>
+                        Pausar
+                    </button>
+                    <button id="pomodoroStopBtn" class="pomodoro-btn stop" onclick="taskFlow.stopPomodoro()">
+                        <i class="fas fa-stop"></i>
+                        Parar
+                    </button>
+                </div>
+                
+                <div class="pomodoro-settings">
+                    <div class="setting-group">
+                        <label>Tempo de Foco (min)</label>
+                        <input type="number" id="focusTime" value="25" min="1" max="60">
+                    </div>
+                    <div class="setting-group">
+                        <label>Pausa Curta (min)</label>
+                        <input type="number" id="shortBreak" value="5" min="1" max="30">
+                    </div>
+                    <div class="setting-group">
+                        <label>Pausa Longa (min)</label>
+                        <input type="number" id="longBreak" value="15" min="1" max="60">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Modal -->
+    <div id="chartsModal" class="modal charts-modal" style="display: none;">
+        <div class="modal-content charts-content">
+            <div class="modal-header">
+                <h3>📊 Análises Detalhadas</h3>
+                <button class="modal-close" onclick="taskFlow.closeChartsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body charts-body">
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h4>Produtividade por Dia</h4>
+                        <canvas id="productivityChart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Tarefas por Categoria</h4>
+                        <canvas id="categoryChart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Tempo por Prioridade</h4>
+                        <canvas id="priorityChart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Progresso Semanal</h4>
+                        <canvas id="weeklyChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab main-fab" onclick="taskFlow.toggleFabMenu()">
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="fab-menu" id="fabMenu">
+            <button class="fab sub-fab" onclick="taskFlow.openTaskModal()" title="Nova Tarefa">
+                <i class="fas fa-tasks"></i>
+            </button>
+            <button class="fab sub-fab" onclick="taskFlow.openPomodoroModal()" title="Modo Pomodoro">
+                <i class="fas fa-clock"></i>
+            </button>
+            <button class="fab sub-fab" onclick="taskFlow.openChartsModal()" title="Análises">
+                <i class="fas fa-chart-bar"></i>
+            </button>
+            <button class="fab sub-fab" onclick="taskFlow.exportData()" title="Exportar Dados">
+                <i class="fas fa-download"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator" id="progressIndicator">
+        <div class="progress-bar-global">
+            <div class="progress-fill-global" id="globalProgress"></div>
+        </div>
+        <span class="progress-text" id="progressText">0% concluído hoje</span>
+    </div>
+
